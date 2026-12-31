@@ -1,0 +1,7 @@
+[
+  {
+    "name": "CampDeliver",
+    "url": "https://c-ampdeliver-nextjs.vercel.app/api/health/payment-schema",
+    "expect": ["ok", "databaseReady"]
+  }
+]
