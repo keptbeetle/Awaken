@@ -142,7 +142,7 @@ export async function run(
   return results;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const projects = JSON.parse(
       await readFile(new URL("projects.json", import.meta.url), "utf8"),

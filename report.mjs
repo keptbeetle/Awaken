@@ -38,7 +38,7 @@ export function summary({ label, start, end }, runs, enabledSince) {
   ].join("\n");
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const repo = process.env.GITHUB_REPOSITORY || "keptbeetle/Awaken";
   const endpoint = "repos/" + repo;
   const api = (...args) =>
