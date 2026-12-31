@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>Awaken · Database monitor</title>
+    <link rel="icon" href="/logo.svg" />
+    <link
+      rel="preload"
+      href="/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to dashboard</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#overview"
+          ><img alt="" width="34" height="34" src="/logo.svg" />Awaken</a
+        >
+        <nav aria-label="Dashboard">
+          <a href="#overview"><i data-icon="grid"></i>Overview</a>
+          <a href="#history"><i data-icon="history"></i>History</a>
+          <a href="#alerts"
+            ><i data-icon="bell"></i>Alerts<span id="alertDot" hidden></span
+          ></a>
+        </nav>
+        <div class="tools">
+          <a
+            class="tool"
+            href="https://github.com/keptbeetle/Awaken"
+            aria-label="Awaken on GitHub"
+            title="GitHub"
+            target="_blank"
+            rel="noopener"
+            ><i data-icon="github"></i
+          ></a>
+          <button
+            class="tool"
+            id="theme"
+            aria-label="Toggle light mode"
+            title="Toggle theme"
+          >
+            <i data-icon="sun"></i>
+          </button>
+          <button
+            class="tool"
+            data-action="settings"
+            aria-label="Monitor settings"
+            title="Monitor settings"
+          >
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="heading">
+        <h1 id="title">Overview</h1>
+        <div class="controls">
+          <span id="updated" class="muted"></span>
+          <button class="btn" id="refresh">
+            <i data-icon="refresh"></i>Refresh
+          </button>
+          <button class="btn primary" data-action="add">
+            <i data-icon="plus"></i>Add project
+          </button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="view" aria-busy="true">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+      <noscript>Enable JavaScript to load project health and history.</noscript>
+    </main>
+    <footer class="wrap">
+      <span><i data-icon="clock"></i>Checks every 6 hours</span
+      ><a
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keptbeetle/Awaken/actions"
+        >Workflow runs <i data-icon="arrow"></i
+      ></a>
+    </footer>
+    <dialog aria-labelledby="dialogTitle"><div id="panel"></div></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

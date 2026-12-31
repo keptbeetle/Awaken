@@ -1,0 +1,10 @@
+.env*
+.git
+.github
+*.test.mjs
+e2e/
+test-results/
+playwright-report/
+reports/
+node_modules/
+.vercel/

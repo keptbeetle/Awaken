@@ -2,6 +2,8 @@
 
 [![Awaken checks](https://github.com/keptbeetle/Awaken/actions/workflows/awaken.yml/badge.svg)](https://github.com/keptbeetle/Awaken/actions/workflows/awaken.yml)
 
+[Live dashboard](https://awaken-monitor.vercel.app) · [Monitoring guide](./MONITORING.md) · [Alerts](https://github.com/keptbeetle/Awaken/issues)
+
 Awaken runs read-only database checks for multiple projects from GitHub Actions. The runner uses Node.js with no npm dependencies. Your laptop and apps can be off.
 
 **CampDeliver is configured.** Its production health route runs a fresh Postgres schema check. Both `ok` and `databaseReady` must be true. The job needs no account, password, API key or changes to the app. No orders or payments are created.
@@ -11,7 +13,7 @@ Awaken runs read-only database checks for multiple projects from GitHub Actions.
 - Runs at 02:07, 08:07, 14:07 and 20:07 UTC each day (01:37, 07:37, 13:37 and 19:37 IST). GitHub can delay scheduled runs.
 - [Open Actions](https://github.com/keptbeetle/Awaken/actions/workflows/awaken.yml) and select **Run workflow** to check immediately. Open **Check databases** to see each result, attempt count and duration. Any failing project fails the run. Enable GitHub Actions failure notifications in your GitHub settings if desired.
 - Requests time out after 15 seconds. Network errors, HTTP 408, 429, server errors and negative health replies get two retries. The runner checks up to four projects concurrently. Redirects, HTML, stale cache hits and permission failures fail the check.
-- The first day of each UTC month, a separate job archives the previous month's workflow totals in `reports/YYYY-MM.md`. Only that job can write to the repository. A gap in run counts can indicate a scheduler issue. This is an estimate of checks, not a continuous measurement of availability.
+- The first day of each UTC month, a separate job archives the previous month's workflow totals in `reports/YYYY-MM.md`. Only that job can write repository contents. The check and watchdog jobs can manage issues. A gap in run counts can indicate a scheduler issue. This is an estimate of checks, not a continuous measurement of availability.
 
 [Supabase evaluates database activity over seven days](https://supabase.com/docs/guides/platform/free-project-pausing). A few daily requests can help. No keep-alive guarantees uninterrupted service or restores an already paused project. Restore paused projects from the Supabase dashboard first.
 
@@ -19,7 +21,7 @@ Awaken runs read-only database checks for multiple projects from GitHub Actions.
 
 ## Add another project
 
-Edit [projects.json](./projects.json) on `main` and append one object to the existing array. Keep names unique. This repository and the Actions logs are public. Keep credentials and private URLs out of both.
+**For Supabase, use Add project on the dashboard.** See the [owner instructions](./MONITORING.md). For repository-managed endpoints, append one object to [projects.json](./projects.json) on `main` and redeploy the dashboard with the same configuration. Keep names unique. This repository and the Actions logs are public. Keep credentials and private URLs out of both.
 
 ### An app with a health endpoint
 
@@ -48,7 +50,7 @@ Use an HTTPS GET endpoint that queries the database on every call and returns HT
 
 Prefer [publishable keys](https://supabase.com/docs/guides/getting-started/api-keys). The legacy anon key for the same project is also supported. Never supply a database password, service role or secret key. Keys are sent only to the matching Supabase RPC URL. CampDeliver uses the first method and requires no secret.
 
-4. Run the workflow manually to verify. To stop checking a project, remove its array entry and unused key. To remove the optional function, run `drop function if exists public.awaken_ping();` in that project's SQL Editor.
+4. For repository-managed RPC projects, also set the matching production `AWAKEN_KEYS` variable in Vercel. Run the workflow manually to verify. To stop checking a project, remove its array entry and unused key. To remove the optional function, run `drop function if exists public.awaken_ping();` in that project's SQL Editor.
 
 ## Local use
 

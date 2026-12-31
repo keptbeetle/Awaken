@@ -1,0 +1,18 @@
+{
+  "outputDirectory": "public",
+  "functions": { "api/*.mjs": { "maxDuration": 180 } },
+  "crons": [{ "path": "/api/backup", "schedule": "37 11 * * *" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        }
+      ]
+    }
+  ]
+}

@@ -3,3 +3,7 @@
 *.log
 node_modules/
 .DS_Store
+
+.vercel
+test-results/
+playwright-report/

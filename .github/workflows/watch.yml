@@ -1,0 +1,24 @@
+name: Check monitor freshness
+on:
+  schedule:
+    - cron: "41 2,5,8,11,14,17,20,23 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: awaken-alerts
+  cancel-in-progress: false
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main' && vars.AWAKEN_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node watch.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AWAKEN_URL: ${{ vars.AWAKEN_URL }}

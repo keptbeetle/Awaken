@@ -1,0 +1,31 @@
+{
+  "name": "awaken",
+  "version": "1.0.0",
+  "description": "Scheduled database checks and a live status dashboard",
+  "scripts": {
+    "test": "node --test",
+    "check": "node awaken.mjs",
+    "test:ui": "playwright test e2e --workers=2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keptbeetle/Awaken.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keptbeetle/Awaken/issues"
+  },
+  "homepage": "https://github.com/keptbeetle/Awaken#readme",
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@playwright/test": "^1.66.1"
+  }
+}

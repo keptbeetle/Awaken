@@ -46,7 +46,7 @@ export function validate(projects) {
   }
 }
 
-function publishable(key, ref) {
+export function publishable(key, ref) {
   if (typeof key !== "string") return false;
   if (/^sb_publishable_[a-zA-Z0-9_-]+$/.test(key)) return true;
   try {
