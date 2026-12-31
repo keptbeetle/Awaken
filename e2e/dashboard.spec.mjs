@@ -6,6 +6,9 @@ test.use({
   reducedMotion: "reduce",
 });
 const hour = 3600000;
+test.afterEach(async ({ page }) => {
+  expect((await page.pageErrors()).map((e) => e.message)).toEqual([]);
+});
 const results = (name, statuses) => ({
   name,
   type: "Health API",
@@ -114,6 +117,7 @@ test("owner gate rejects the wrong key, unlocks, and locks again", async ({
 }) => {
   await open(page);
   await page.getByText("Add project").click();
+  await expect(page.locator("#owner")).toBeFocused();
   await page.fill("#owner", "incorrect");
   await page.getByText("Unlock").click();
   await expect(page.getByText("Invalid access key")).toBeVisible();

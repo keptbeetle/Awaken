@@ -474,12 +474,10 @@ function modal(title, body, action = "") {
     "</button></div><form>" +
     body +
     '<p role="alert" class="message" hidden></p></form>';
-  if (!dialog.open)
-    dialog
-      .showModal()(
-        dialog.querySelector("input,.primary") || dialog.querySelector(".tool"),
-      )
-      ?.focus();
+  if (!dialog.open) dialog.showModal();
+  const initial =
+    dialog.querySelector("input,.primary") ?? dialog.querySelector(".tool");
+  initial?.focus();
 }
 const field = (id, title, kind = "text") =>
   '<label for="' +
@@ -647,7 +645,7 @@ dialog.oncancel = (e) => {
   if (writing) e.preventDefault();
 };
 dialog.onclose = () => {
-  $("#panel").replaceChildren();
+  if (!dialog.open) $("#panel").replaceChildren();
 };
 dialog.onsubmit = (e) => {
   e.preventDefault();
@@ -676,6 +674,13 @@ window.onhashchange = () => {
   render();
   window.scrollTo(0, 0);
 };
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (page() === "overview" && !dialog.open) render();
+  }, 140);
+});
 $("#refresh").onclick = () => load(true);
 $("#refresh").setAttribute("aria-label", "Refresh dashboard");
 window.addEventListener("online", () => load());
